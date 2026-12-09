@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Aurora Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aurora Studio</span>
+      </a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html" aria-current="page">About</a></li>
+        <li><a class="nav-link" href="content.html">Content</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button
+          class="theme-btn"
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Switch theme"
+        >
+          ☀️
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <section class="glass-panel hero-banner" data-tilt>
+      <div class="card-header">
+        <div class="badge">
+          <span class="status-dot"></span>
+          <span>About This Project</span>
+        </div>
+      </div>
+      <h1>Crafted for Clarity &amp; Motion</h1>
+      <p class="subtitle">
+        A lightweight, zero-dependency multi-page web experience combining glassmorphism, responsive typography, and subtle interactive physics.
+      </p>
+      <div class="actions" style="margin-bottom: 0;">
+        <a class="btn-primary" href="content.html">
+          <span>📚</span>
+          <span>Browse Content</span>
+        </a>
+        <a class="btn-secondary" href="index.html">
+          <span>🏠</span>
+          <span>Back to Home</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="glass-panel stats-strip" aria-label="Project highlights">
+      <div>
+        <div class="stat-value">0</div>
+        <div class="stat-label">External Dependencies</div>
+      </div>
+      <div>
+        <div class="stat-value">3</div>
+        <div class="stat-label">Connected Pages</div>
+      </div>
+      <div>
+        <div class="stat-value">2</div>
+        <div class="stat-label">Synced Color Themes</div>
+      </div>
+      <div>
+        <div class="stat-value">60fps</div>
+        <div class="stat-label">Canvas Particle Engine</div>
+      </div>
+    </section>
+
+    <section class="grid-3" aria-label="Core principles">
+      <article class="glass-panel interactive info-card">
+        <div class="icon-chip">🎨</div>
+        <h2>Aurora Glass Aesthetic</h2>
+        <p>
+          Layered radial orbs, frosted translucent surfaces, and a soft dot-matrix grid create depth without visual clutter.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Backdrop Blur</span>
+          <span class="tag">CSS Variables</span>
+        </div>
+      </article>
+
+      <article class="glass-panel interactive info-card">
+        <div class="icon-chip">⚡</div>
+        <h2>Pure Vanilla Stack</h2>
+        <p>
+          Built solely with semantic HTML5, modern CSS, and clean JavaScript so every page loads instantaneously offline or online.
+        </p>
+        <div class="tag-row">
+          <span class="tag">HTML5</span>
+          <span class="tag">Modern CSS</span>
+          <span class="tag">ES6+</span>
+        </div>
+      </article>
+
+      <article class="glass-panel interactive info-card">
+        <div class="icon-chip">🌗</div>
+        <h2>Persistent Theme Sync</h2>
+        <p>
+          Switching between dark and light modes persists in local storage so your preference carries seamlessly across every page.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Dark &amp; Light</span>
+          <span class="tag">Reduced Motion</span>
+        </div>
+      </article>
+    </section>
+
+    <footer class="glass-panel page-footer">
+      <span>File: <code>about.html</code> &bull; Shared Styles &amp; Theme Sync</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="content.html">Content</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content — Aurora Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aurora Studio</span>
+      </a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="content.html" aria-current="page">Content</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button
+          class="theme-btn"
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Switch theme"
+        >
+          ☀️
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <section class="glass-panel hero-banner">
+      <div class="card-header">
+        <div class="badge">
+          <span class="status-dot"></span>
+          <span>Featured Content</span>
+        </div>
+      </div>
+      <h1>Curated Guides &amp; Showcases</h1>
+      <p class="subtitle">
+        Explore the design system, interactive modules, and architecture behind this multi-page site. Filter by topic or expand any card to inspect details.
+      </p>
+      <div class="actions" style="margin-bottom: 0;">
+        <a class="btn-primary" href="index.html">
+          <span>🏠</span>
+          <span>Home Greeting</span>
+        </a>
+        <a class="btn-secondary" href="about.html">
+          <span>🧭</span>
+          <span>About Project</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="filter-bar" role="tablist" aria-label="Filter content by category">
+      <button class="filter-pill active" type="button" data-filter="all">All Topics</button>
+      <button class="filter-pill" type="button" data-filter="design">Design</button>
+      <button class="filter-pill" type="button" data-filter="engineering">Engineering</button>
+      <button class="filter-pill" type="button" data-filter="interactive">Interactive</button>
+    </div>
+
+    <section class="grid-2" id="content-grid" aria-label="Content library">
+      <article class="glass-panel interactive info-card" data-category="design">
+        <div class="icon-chip">🌌</div>
+        <h2>Aurora Gradient Layering</h2>
+        <p>
+          Three blurred radial orbs drift across an adaptive deep-navy or crisp-daylight canvas, giving subtle atmospheric motion behind every card.
+        </p>
+        <div class="card-detail">
+          Each orb uses independent animation durations and negative delays so their paths never synchronize into a repetitive loop.
+        </div>
+        <button class="read-more-btn" type="button" aria-expanded="false">Read details →</button>
+        <div class="tag-row">
+          <span class="tag">Design</span>
+          <span class="tag">Keyframes</span>
+        </div>
+      </article>
+
+      <article class="glass-panel interactive info-card" data-category="engineering">
+        <div class="icon-chip">🧩</div>
+        <h2>Shared Stylesheet Architecture</h2>
+        <p>
+          All three pages pull from a single stylesheet and theme controller, keeping typography, spacing, and glass surfaces completely consistent.
+        </p>
+        <div class="card-detail">
+          Updating a single CSS custom property in <code>styles.css</code> automatically updates accents, borders, and glow intensities across Home, About, and Content.
+        </div>
+        <button class="read-more-btn" type="button" aria-expanded="false">Read details →</button>
+        <div class="tag-row">
+          <span class="tag">Engineering</span>
+          <span class="tag">CSS Tokens</span>
+        </div>
+      </article>
+
+      <article class="glass-panel interactive info-card" data-category="interactive">
+        <div class="icon-chip">✨</div>
+        <h2>Canvas Particle Engine</h2>
+        <p>
+          Ambient floating particles and click-triggered celebration bursts render cleanly on a retina-scaled HTML5 canvas overlay.
+        </p>
+        <div class="card-detail">
+          The engine respects <code>prefers-reduced-motion</code> and scales particle density dynamically based on viewport dimensions.
+        </div>
+        <button class="read-more-btn" type="button" aria-expanded="false">Read details →</button>
+        <div class="tag-row">
+          <span class="tag">Interactive</span>
+          <span class="tag">Canvas 2D</span>
+        </div>
+      </article>
+
+      <article class="glass-panel interactive info-card" data-category="design">
+        <div class="icon-chip">🪟</div>
+        <h2>Glassmorphic Surface Tokens</h2>
+        <p>
+          Translucent card backgrounds paired with <code>backdrop-filter</code> blur and hairline borders create tactile separation from the backdrop.
+        </p>
+        <div class="card-detail">
+          Light mode automatically swaps dark alpha tints for frosted white panels with soft slate shadows to maintain legibility and contrast.
+        </div>
+        <button class="read-more-btn" type="button" aria-expanded="false">Read details →</button>
+        <div class="tag-row">
+          <span class="tag">Design</span>
+          <span class="tag">Accessibility</span>
+        </div>
+      </article>
+
+      <article class="glass-panel interactive info-card" data-category="interactive">
+        <div class="icon-chip">🔦</div>
+        <h2>Pointer Spotlight &amp; 3D Tilt</h2>
+        <p>
+          Pointer coordinates update CSS variables in real time to illuminate nearby surfaces and apply gentle perspective tilt to hero cards.
+        </p>
+        <div class="card-detail">
+          Because the spotlight is driven by two CSS custom properties (<code>--mouse-x</code> and <code>--mouse-y</code>), GPU compositing stays smooth.
+        </div>
+        <button class="read-more-btn" type="button" aria-expanded="false">Read details →</button>
+        <div class="tag-row">
+          <span class="tag">Interactive</span>
+          <span class="tag">Pointer Events</span>
+        </div>
+      </article>
+
+      <article class="glass-panel interactive info-card" data-category="engineering">
+        <div class="icon-chip">🔗</div>
+        <h2>Seamless Multi-Page Linking</h2>
+        <p>
+          Sticky pill navigation, footer links, and contextual call-to-action buttons connect Home, About, and Content with clear active states.
+        </p>
+        <div class="card-detail">
+          Theme preference is stored in <code>localStorage</code> and applied on load in <code>app.js</code> so navigating between pages never flashes the wrong palette.
+        </div>
+        <button class="read-more-btn" type="button" aria-expanded="false">Read details →</button>
+        <div class="tag-row">
+          <span class="tag">Engineering</span>
+          <span class="tag">Navigation</span>
+        </div>
+      </article>
+    </section>
+
+    <footer class="glass-panel page-footer">
+      <span>File: <code>content.html</code> &bull; Interactive Content Hub</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="content.html">Content</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const filterButtons = document.querySelectorAll(".filter-pill");
+      const cards = document.querySelectorAll("#content-grid .info-card");
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const filter = btn.getAttribute("data-filter");
+          cards.forEach((card) => {
+            const matches = filter === "all" || card.getAttribute("data-category") === filter;
+            card.classList.toggle("hidden", !matches);
+          });
+        });
+      });
+
+      document.querySelectorAll(".read-more-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".info-card");
+          const expanded = card.classList.toggle("expanded");
+          btn.setAttribute("aria-expanded", String(expanded));
+          btn.textContent = expanded ? "Hide details ↑" : "Read details →";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

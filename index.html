@@ -3,410 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World!</title>
-  <style>
-    :root {
-      --bg-primary: #070913;
-      --bg-secondary: #0f1428;
-      --card-bg: rgba(17, 23, 46, 0.58);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --text-primary: #f4f7ff;
-      --text-secondary: #a8b3cf;
-      --accent-1: #6366f1;
-      --accent-2: #06b6d4;
-      --accent-3: #ec4899;
-      --glow-color: rgba(99, 102, 241, 0.35);
-      --pill-bg: rgba(255, 255, 255, 0.06);
-      --shadow-elevation: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
-    }
-
-    [data-theme="light"] {
-      --bg-primary: #f3f6fc;
-      --bg-secondary: #e2e8f6;
-      --card-bg: rgba(255, 255, 255, 0.72);
-      --card-border: rgba(15, 23, 42, 0.09);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --accent-1: #4f46e5;
-      --accent-2: #0891b2;
-      --accent-3: #db2777;
-      --glow-color: rgba(79, 70, 229, 0.18);
-      --pill-bg: rgba(15, 23, 42, 0.05);
-      --shadow-elevation: 0 24px 50px -12px rgba(15, 23, 42, 0.14);
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html,
-    body {
-      height: 100%;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        Helvetica, Arial, sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      overflow: hidden;
-      transition: background-color 0.45s ease, color 0.45s ease;
-    }
-
-    /* Animated Aurora Background */
-    .aurora {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, var(--bg-secondary), var(--bg-primary) 70%);
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.55;
-      will-change: transform;
-      animation: float 18s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 44vw;
-      height: 44vw;
-      max-width: 560px;
-      max-height: 560px;
-      top: -12%;
-      left: -8%;
-      background: radial-gradient(circle, var(--accent-1), transparent 70%);
-      animation-duration: 20s;
-    }
-
-    .orb-2 {
-      width: 38vw;
-      height: 38vw;
-      max-width: 480px;
-      max-height: 480px;
-      bottom: -14%;
-      right: -6%;
-      background: radial-gradient(circle, var(--accent-2), transparent 70%);
-      animation-duration: 24s;
-      animation-delay: -6s;
-    }
-
-    .orb-3 {
-      width: 30vw;
-      height: 30vw;
-      max-width: 380px;
-      max-height: 380px;
-      top: 45%;
-      left: 52%;
-      background: radial-gradient(circle, var(--accent-3), transparent 72%);
-      opacity: 0.36;
-      animation-duration: 16s;
-      animation-delay: -10s;
-    }
-
-    /* Subtle dot-grid overlay */
-    .grid-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background-image: radial-gradient(var(--card-border) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 40%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 40%, transparent 100%);
-    }
-
-    /* Interactive cursor spotlight */
-    .spotlight {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: radial-gradient(
-        480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        var(--glow-color),
-        transparent 75%
-      );
-      transition: opacity 0.3s ease;
-    }
-
-    canvas#particles {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    /* Main Stage */
-    .stage {
-      position: relative;
-      z-index: 3;
-      min-height: 100%;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-    }
-
-    /* Glassmorphic Card */
-    .card {
-      position: relative;
-      width: 100%;
-      max-width: 660px;
-      padding: 52px 44px 44px;
-      border-radius: 28px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      box-shadow: var(--shadow-elevation);
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
-      text-align: center;
-      transform-style: preserve-3d;
-      transition: transform 0.22s ease-out, background 0.45s ease, border-color 0.45s ease;
-      animation: cardEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    /* Top bar inside card */
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 34px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--pill-bg);
-      border: 1px solid var(--card-border);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
-      animation: pulse 2.2s infinite;
-    }
-
-    .theme-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
-      background: var(--pill-bg);
-      color: var(--text-primary);
-      cursor: pointer;
-      font-size: 1.05rem;
-      transition: transform 0.2s ease, background 0.25s ease;
-    }
-
-    .theme-btn:hover {
-      transform: translateY(-2px) scale(1.04);
-      background: var(--card-border);
-    }
-
-    /* Headline */
-    .greeting-kicker {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 10px;
-      letter-spacing: 0.02em;
-    }
-
-    h1 {
-      font-size: clamp(2.6rem, 6.5vw, 4.25rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.08;
-      margin-bottom: 18px;
-      background: linear-gradient(
-        120deg,
-        var(--text-primary) 10%,
-        var(--accent-2) 48%,
-        var(--accent-1) 75%,
-        var(--accent-3) 100%
-      );
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: shimmer 7s linear infinite;
-    }
-
-    .subtitle {
-      max-width: 470px;
-      margin: 0 auto 34px;
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: var(--text-secondary);
-    }
-
-    /* Interactive controls */
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-
-    .btn-primary {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 28px;
-      border-radius: 14px;
-      border: none;
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: #ffffff;
-      cursor: pointer;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      box-shadow: 0 10px 28px -6px rgba(99, 102, 241, 0.55);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 16px 34px -6px rgba(6, 182, 212, 0.55);
-    }
-
-    .btn-primary:active {
-      transform: translateY(0) scale(0.98);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 22px;
-      border-radius: 14px;
-      border: 1px solid var(--card-border);
-      background: var(--pill-bg);
-      color: var(--text-primary);
-      font-size: 0.94rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      transform: translateY(-2px);
-      background: var(--card-border);
-    }
-
-    /* Footer info bar */
-    .meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px 22px;
-      padding-top: 24px;
-      border-top: 1px solid var(--card-border);
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-    }
-
-    .meta-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .meta-item code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--pill-bg);
-      color: var(--text-primary);
-    }
-
-    @keyframes float {
-      0% {
-        transform: translate(0, 0) scale(1);
-      }
-      50% {
-        transform: translate(35px, -25px) scale(1.08);
-      }
-      100% {
-        transform: translate(-25px, 30px) scale(0.96);
-      }
-    }
-
-    @keyframes shimmer {
-      0% {
-        background-position: 0% center;
-      }
-      100% {
-        background-position: 220% center;
-      }
-    }
-
-    @keyframes pulse {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 0.55;
-        transform: scale(0.85);
-      }
-    }
-
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(24px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @media (max-width: 520px) {
-      .card {
-        padding: 36px 24px 32px;
-        border-radius: 22px;
-      }
-      .actions {
-        flex-direction: column;
-      }
-      .btn-primary,
-      .btn-secondary {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <title>Hello, World! — Home</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="aurora" aria-hidden="true">
@@ -418,13 +16,18 @@
   <div class="spotlight" aria-hidden="true"></div>
   <canvas id="particles" aria-hidden="true"></canvas>
 
-  <main class="stage">
-    <section class="card" id="card" aria-label="Hello World Greeting">
-      <div class="card-header">
-        <div class="badge">
-          <span class="status-dot"></span>
-          <span id="lang-label">English</span>
-        </div>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aurora Studio</span>
+      </a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="content.html">Content</a></li>
+      </ul>
+      <div class="nav-actions">
         <button
           class="theme-btn"
           id="theme-toggle"
@@ -434,6 +37,17 @@
         >
           ☀️
         </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <section class="card" id="card" data-tilt aria-label="Hello World Greeting">
+      <div class="card-header">
+        <div class="badge">
+          <span class="status-dot"></span>
+          <span id="lang-label">English</span>
+        </div>
       </div>
 
       <p class="greeting-kicker" id="kicker">Welcome to your new project</p>
@@ -451,6 +65,14 @@
           <span>🎉</span>
           <span>Celebrate</span>
         </button>
+        <a class="btn-secondary" href="content.html">
+          <span>📚</span>
+          <span>Explore Content</span>
+        </a>
+        <a class="btn-secondary" href="about.html">
+          <span>🧭</span>
+          <span>About</span>
+        </a>
       </div>
 
       <footer class="meta-bar">
@@ -460,10 +82,11 @@
     </section>
   </main>
 
+  <script src="app.js"></script>
   <script>
     (function () {
       const greetings = [
-        { lang: "English", text: "Hi my name is sumanth!", kicker: "Welcome to your new project" },
+        { lang: "English", text: "Hello, World!", kicker: "Welcome to your new project" },
         { lang: "Español", text: "¡Hola, Mundo!", kicker: "Bienvenido a tu nuevo proyecto" },
         { lang: "Français", text: "Bonjour, le Monde !", kicker: "Bienvenue dans votre nouveau projet" },
         { lang: "日本語", text: "こんにちは、世界！", kicker: "新しいプロジェクトへようこそ" },
@@ -478,42 +101,26 @@
       const langLabel = document.getElementById("lang-label");
       const greetBtn = document.getElementById("greet-btn");
       const sparkleBtn = document.getElementById("sparkle-btn");
-      const themeToggle = document.getElementById("theme-toggle");
       const clockEl = document.getElementById("clock");
-      const card = document.getElementById("card");
-      const canvas = document.getElementById("particles");
-      const ctx = canvas.getContext("2d");
 
-      // Theme toggle
-      const root = document.documentElement;
-      themeToggle.addEventListener("click", () => {
-        const isLight = root.getAttribute("data-theme") === "light";
-        if (isLight) {
-          root.removeAttribute("data-theme");
-          themeToggle.textContent = "☀️";
-        } else {
-          root.setAttribute("data-theme", "light");
-          themeToggle.textContent = "🌙";
-        }
-      });
-
-      // Cycle greeting
       greetBtn.addEventListener("click", () => {
         greetingIndex = (greetingIndex + 1) % greetings.length;
         const current = greetings[greetingIndex];
         headline.textContent = current.text;
         kicker.textContent = current.kicker;
         langLabel.textContent = current.lang;
-        spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 22);
+        if (window.spawnBurst) {
+          window.spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 22);
+        }
       });
 
-      // Celebrate burst
       sparkleBtn.addEventListener("click", (e) => {
         const rect = e.currentTarget.getBoundingClientRect();
-        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 48);
+        if (window.spawnBurst) {
+          window.spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 48);
+        }
       });
 
-      // Live local clock
       function updateClock() {
         clockEl.textContent = new Date().toLocaleTimeString([], {
           hour: "2-digit",
@@ -523,128 +130,6 @@
       }
       updateClock();
       setInterval(updateClock, 1000);
-
-      // Cursor spotlight & subtle 3D card tilt
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.addEventListener("pointermove", (e) => {
-        root.style.setProperty("--mouse-x", `${e.clientX}px`);
-        root.style.setProperty("--mouse-y", `${e.clientY}px`);
-
-        if (!reducedMotion) {
-          const xRatio = (e.clientX / window.innerWidth - 0.5) * 2;
-          const yRatio = (e.clientY / window.innerHeight - 0.5) * 2;
-          card.style.transform = `perspective(1000px) rotateX(${(-yRatio * 3.5).toFixed(2)}deg) rotateY(${(xRatio * 3.5).toFixed(2)}deg)`;
-        }
-      });
-
-      window.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-      });
-
-      // Ambient & celebratory particles
-      let width = 0;
-      let height = 0;
-      const palette = ["#6366f1", "#06b6d4", "#ec4899", "#a855f7", "#38bdf8"];
-      const ambientParticles = [];
-      const burstParticles = [];
-
-      function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function initAmbient() {
-        ambientParticles.length = 0;
-        const count = Math.min(45, Math.floor((window.innerWidth * window.innerHeight) / 28000));
-        for (let i = 0; i < count; i++) {
-          ambientParticles.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: Math.random() * 2 + 0.8,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: (Math.random() - 0.5) * 0.35,
-            alpha: Math.random() * 0.45 + 0.15,
-            color: palette[i % palette.length]
-          });
-        }
-      }
-
-      function spawnBurst(x, y, count) {
-        if (reducedMotion) return;
-        for (let i = 0; i < count; i++) {
-          const angle = Math.random() * Math.PI * 2;
-          const speed = Math.random() * 6 + 2.5;
-          burstParticles.push({
-            x,
-            y,
-            r: Math.random() * 3.5 + 1.5,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 1.5,
-            alpha: 1,
-            decay: Math.random() * 0.02 + 0.014,
-            color: palette[Math.floor(Math.random() * palette.length)]
-          });
-        }
-      }
-
-      function animate() {
-        ctx.clearRect(0, 0, width, height);
-
-        for (const p of ambientParticles) {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0) p.x = width;
-          if (p.x > width) p.x = 0;
-          if (p.y < 0) p.y = height;
-          if (p.y > height) p.y = 0;
-
-          ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        for (let i = burstParticles.length - 1; i >= 0; i--) {
-          const p = burstParticles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.14;
-          p.vx *= 0.985;
-          p.alpha -= p.decay;
-
-          if (p.alpha <= 0) {
-            burstParticles.splice(i, 1);
-            continue;
-          }
-
-          ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.globalAlpha = 1;
-        if (!reducedMotion) {
-          requestAnimationFrame(animate);
-        }
-      }
-
-      resizeCanvas();
-      initAmbient();
-      animate();
-
-      window.addEventListener("resize", () => {
-        resizeCanvas();
-        initAmbient();
-      });
     })();
   </script>
 </body>
